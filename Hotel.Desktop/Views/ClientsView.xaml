@@ -1,0 +1,37 @@
+<UserControl x:Class="Hotel.Desktop.Views.ClientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:common="clr-namespace:Hotel.Desktop.Common"
+             Loaded="OnLoaded">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Text="Clients de l'hôtel" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <!-- Recherche et filtre par ville -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <TextBox x:Name="SearchBox" Width="220" Margin="0,0,8,0" ToolTip="Nom, prénom ou téléphone" KeyDown="OnSearchKey"/>
+            <ComboBox x:Name="CityBox" Width="170" Margin="0,0,8,0"/>
+            <Button Content="Rechercher" Padding="12,2" Margin="0,0,6,0" Click="OnSearch"/>
+            <Button Content="Réinitialiser" Padding="12,2" Click="OnReset"/>
+        </WrapPanel>
+        <!-- Boutons CRUD -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button Content="Ajouter" Padding="14,3" Margin="0,0,6,0" Click="OnAdd"/>
+            <Button Content="Modifier" Padding="14,3" Margin="0,0,6,0" Click="OnEdit"/>
+            <Button Content="Supprimer" Padding="14,3" Click="OnDelete"/>
+        </WrapPanel>
+        <common:Pager x:Name="Pager" DockPanel.Dock="Bottom"/>
+        <!-- Liste (clic sur un en-tête = tri) -->
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False"
+                  Sorting="OnSorting" MouseDoubleClick="OnEdit">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nom" Binding="{Binding LastName}" SortMemberPath="LastName" Width="130"/>
+                <DataGridTextColumn Header="Prénom" Binding="{Binding FirstName}" SortMemberPath="FirstName" Width="130"/>
+                <DataGridTextColumn Header="Téléphone" Binding="{Binding Phone}" CanUserSort="False" Width="120"/>
+                <DataGridTextColumn Header="Adresse" Binding="{Binding Address}" CanUserSort="False" Width="*"/>
+                <DataGridTextColumn Header="Ville" Binding="{Binding City}" SortMemberPath="City" Width="110"/>
+                <DataGridTextColumn Header="Pays" Binding="{Binding Country}" SortMemberPath="Country" Width="100"/>
+                <DataGridTextColumn Header="N° pièce d'identité" Binding="{Binding IdDocumentNumber}" CanUserSort="False" Width="130"/>
+                <DataGridTextColumn Header="Créé le" Binding="{Binding CreatedAt, StringFormat={}{0:dd/MM/yyyy}}" SortMemberPath="CreatedAt" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

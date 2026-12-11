@@ -1,12 +1,27 @@
-﻿<Window x:Class="Hotel.Desktop.MainWindow"
+<Window x:Class="Hotel.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Hotel.Desktop"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        xmlns:views="clr-namespace:Hotel.Desktop.Views"
+        Title="Hôtel Atlas – Back-office" Height="700" Width="1150" WindowStartupLocation="CenterScreen" Loaded="OnLoaded">
+    <DockPanel>
+    <!-- Barre du haut : utilisateur connecté + déconnexion -->
+    <DockPanel DockPanel.Dock="Top" Background="#EEF2F7">
+        <Button DockPanel.Dock="Right" Content="Se déconnecter" Padding="12,3" Margin="6" Click="OnLogout"/>
+        <TextBlock x:Name="UserText" VerticalAlignment="Center" Margin="12,0"/>
+    </DockPanel>
+    <TabControl x:Name="Tabs" Margin="6">
+        <!-- Gestion des utilisateurs (visible seulement pour l'admin) et des clients -->
+        <TabItem x:Name="UsersTab" Header="Utilisateurs"><views:UsersView/></TabItem>
+        <TabItem Header="Clients"><views:ClientsView/></TabItem>
+        <TabItem Header="Types de chambres"><views:RoomTypesView/></TabItem>
+        <TabItem Header="Chambres"><views:RoomsView/></TabItem>
+        <TabItem Header="Disponibilité"><views:AvailabilityView/></TabItem>
+        <TabItem Header="Réservations"><views:ReservationsView/></TabItem>
+        <TabItem Header="Paiements"><views:PaymentsView/></TabItem>
+        <!-- Partie Mohssine -->
+        <TabItem Header="Tableau de bord"><views:DashboardView/></TabItem>
+        <TabItem Header="Alertes"><views:AlertsView/></TabItem>
+        <TabItem Header="Import / Export"><views:ImportExportView/></TabItem>
+    </TabControl>
+    </DockPanel>
 </Window>

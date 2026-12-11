@@ -1,31 +1,331 @@
-html {
-  font-size: 14px;
+/* ============================================================
+   Hôtel Atlas - Thème "SaaS moderne"
+   (Bootstrap 5 + quelques classes personnalisées)
+   ============================================================ */
+
+/* ---------- 1. Couleurs et police ---------- */
+:root {
+    --primary: #4f46e5;          /* indigo */
+    --primary-dark: #4338ca;
+    --primary-soft: #eef2ff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+
+    /* On remplace les couleurs Bootstrap par les nôtres */
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-link-color: #4f46e5;
+    --bs-link-color-rgb: 79, 70, 229;
+    --bs-link-hover-color: #4338ca;
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-color: #0f172a;
+    --bs-border-color: #e2e8f0;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+html { font-size: 15px; }
 
 body {
-  margin-bottom: 60px;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; }
+
+.app-main { flex: 1; }
+
+/* ---------- 2. Boutons ---------- */
+.btn { font-weight: 600; border-radius: 10px; padding: .55rem 1.1rem; }
+.btn-sm { padding: .35rem .8rem; border-radius: 8px; }
+.btn-lg { padding: .8rem 1.6rem; border-radius: 12px; }
+
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary-dark);
+    --bs-btn-hover-border-color: var(--primary-dark);
+    --bs-btn-active-bg: var(--primary-dark);
+    --bs-btn-active-border-color: var(--primary-dark);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, .3);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary);
+    --bs-btn-hover-border-color: var(--primary);
+    --bs-btn-active-bg: var(--primary-dark);
+}
+.btn-light { background: #fff; border: 1px solid var(--border); }
+
+.btn:focus-visible, .form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, .15);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* ---------- 3. Barre de navigation ---------- */
+.app-navbar {
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: .8rem 0;
 }
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+.brand-logo {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+.app-navbar .nav-link { font-weight: 500; color: var(--muted); padding: .5rem .9rem !important; border-radius: 8px; }
+.app-navbar .nav-link:hover { color: var(--text); background: #f1f5f9; }
+
+.user-chip { display: inline-flex !important; align-items: center; gap: .5rem; color: var(--text) !important; }
+.avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem;
+}
+
+/* ---------- 4. Alertes ---------- */
+.app-alert { border: none; border-radius: 12px; box-shadow: var(--shadow); }
+
+/* ---------- 5. En-tête de page ---------- */
+.page-header { padding: 3rem 0 2rem; }
+.page-header h1 { font-size: 2rem; margin-bottom: .3rem; }
+.page-header p { color: var(--muted); margin: 0; }
+
+.eyebrow {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .8rem; font-weight: 600;
+    color: var(--primary); background: var(--primary-soft);
+    padding: .35rem .8rem; border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+/* ---------- 6. Page d'accueil (hero) ---------- */
+.hero {
+    position: relative;
+    padding: 6rem 0 5rem;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, .18), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, .18), transparent 40%),
+        #fff;
+    border-bottom: 1px solid var(--border);
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; }
+.text-gradient {
+    background: linear-gradient(135deg, #4f46e5, #a855f7);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+}
+.hero .lead { color: var(--muted); font-size: 1.2rem; max-width: 560px; }
+
+.hero-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(79, 70, 229, .15);
+    padding: 1.5rem;
+}
+.hero-card .mini-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .8rem 0; border-bottom: 1px dashed var(--border);
+}
+.hero-card .mini-row:last-child { border-bottom: none; }
+
+.stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.stats .num { font-size: 1.6rem; font-weight: 800; }
+.stats .lbl { color: var(--muted); font-size: .85rem; }
+
+.feature {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    height: 100%;
+    transition: transform .2s, box-shadow .2s;
+}
+.feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.feature-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; color: var(--primary); background: var(--primary-soft);
+    margin-bottom: 1rem;
+}
+.feature p { color: var(--muted); margin: 0; }
+
+.cta {
+    border-radius: 24px;
+    padding: 3rem;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+.cta .btn-light { color: var(--primary); border: none; }
+
+/* ---------- 7. Cartes génériques ---------- */
+.app-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.app-card-body { padding: 1.75rem; }
+
+/* ---------- 8. Recherche + chambres ---------- */
+.search-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+}
+.form-label { font-weight: 600; font-size: .85rem; color: #334155; margin-bottom: .35rem; }
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: var(--border);
+    padding: .65rem .9rem;
+}
+.input-icon { position: relative; }
+.input-icon > i {
+    position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+    color: #94a3b8; pointer-events: none;
+}
+.input-icon > .form-control { padding-left: 2.5rem; }
+
+.room-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: 100%;
+    display: flex; flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+}
+.room-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15, 23, 42, .1); }
+.room-card .room-img { height: 210px; width: 100%; object-fit: cover; }
+.room-card .room-img-placeholder {
+    height: 210px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: #fff;
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+}
+.room-card .room-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+.room-card .room-desc { color: var(--muted); font-size: .92rem; flex: 1; }
+.price { font-size: 1.35rem; font-weight: 800; }
+.price small { font-size: .8rem; font-weight: 500; color: var(--muted); }
+
+.chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .78rem; font-weight: 600;
+    padding: .3rem .65rem; border-radius: 999px;
+    background: #f1f5f9; color: #475569;
+}
+
+/* ---------- 9. Tableaux ---------- */
+.app-table { margin: 0; }
+.app-table thead th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .05em;
+    border-bottom: 1px solid var(--border);
+    padding: .9rem 1rem;
+}
+.app-table td { padding: 1rem; border-color: #f1f5f9; vertical-align: middle; }
+.app-table tbody tr:hover td { background: #fafaff; }
+.app-table tbody tr:last-child td { border-bottom: none; }
+.ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; font-size: .9rem; }
+
+/* Badges de statut (couleur douce + point) */
+.status {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .78rem; font-weight: 600;
+    padding: .3rem .7rem; border-radius: 999px;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status-pending   { background: #fef3c7; color: #b45309; }
+.status-confirmed { background: #dcfce7; color: #15803d; }
+.status-checkedin { background: #dbeafe; color: #1d4ed8; }
+.status-checkedout{ background: #f1f5f9; color: #475569; }
+.status-cancelled { background: #fee2e2; color: #b91c1c; }
+
+/* ---------- 10. Détail / récapitulatif ---------- */
+.detail-list { margin: 0; }
+.detail-list .row-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .85rem 0; border-bottom: 1px solid #f1f5f9;
+}
+.detail-list .row-item:last-child { border-bottom: none; }
+.detail-list .k { color: var(--muted); }
+.detail-list .v { font-weight: 600; text-align: right; }
+
+.total-box {
+    background: var(--primary-soft);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.total-box .amount { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+
+.qr-box {
+    background: #fff;
+    border: 1px dashed #c7d2fe;
+    border-radius: 16px;
+    padding: 1rem;
+    display: inline-block;
+}
+
+/* ---------- 11. Pages de connexion / inscription ---------- */
+.auth-wrap { padding: 4rem 0; }
+.auth-card { max-width: 460px; margin: 0 auto; }
+.auth-card.wide { max-width: 620px; }
+.auth-icon {
+    width: 54px; height: 54px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem; color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+.text-danger.field-validation-error, span.text-danger { font-size: .82rem; }
+.validation-summary-errors ul { margin: 0; padding-left: 1.1rem; }
+.validation-summary-errors {
+    background: #fee2e2; border-radius: 10px; padding: .75rem 1rem; margin-bottom: 1rem;
+}
+
+/* ---------- 12. État vide ---------- */
+.empty-state { text-align: center; padding: 4rem 1rem; }
+.empty-state .icon {
+    width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--primary); background: var(--primary-soft);
+}
+
+/* ---------- 13. Pied de page ---------- */
+.app-footer {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 3rem 0 1.5rem;
+    margin-top: 4rem;
+}
+.footer-title { font-weight: 700; font-size: .85rem; margin-bottom: .8rem; }
+.app-footer a { color: var(--muted); text-decoration: none; line-height: 2; }
+.app-footer a:hover { color: var(--primary); }
+.app-footer li { line-height: 2; }
+.app-footer hr { border-color: var(--border); opacity: 1; margin: 2rem 0 1rem; }

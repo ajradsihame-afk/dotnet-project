@@ -1,0 +1,57 @@
+@model List<ReservationRow>
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+
+<div class="container">
+    <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+            <h1>Mes réservations</h1>
+            <p>Retrouvez toutes vos réservations, leur statut et le reste à payer.</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="Rooms" asp-action="Index"><i class="bi bi-plus-lg me-1"></i> Nouvelle réservation</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="app-card empty-state">
+            <div class="icon"><i class="bi bi-calendar-heart"></i></div>
+            <h5>Aucune réservation pour le moment</h5>
+            <p class="text-muted">Trouvez une chambre libre et réservez en quelques clics.</p>
+            <a class="btn btn-primary" asp-controller="Rooms" asp-action="Index">Réserver une chambre</a>
+        </div>
+    }
+    else
+    {
+        <div class="app-card overflow-hidden">
+            <div class="table-responsive">
+                <table class="table app-table">
+                    <thead>
+                        <tr><th>Référence</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Total</th><th>Reste à payer</th><th>Statut</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr>
+                                <td><span class="ref">@r.Reference</span></td>
+                                <td>
+                                    <div class="fw-semibold">N° @r.RoomNumber</div>
+                                    <div class="small text-muted">@r.RoomType</div>
+                                </td>
+                                <td>@r.CheckIn.ToString("dd/MM/yyyy")</td>
+                                <td>@r.CheckOut.ToString("dd/MM/yyyy")</td>
+                                <td class="fw-semibold">@r.Total.ToString("N2") MAD</td>
+                                <td>@r.Balance.ToString("N2") MAD</td>
+                                @* La classe CSS dépend du statut : status-pending, status-confirmed... *@
+                                <td><span class="status status-@r.Status.ToString().ToLower()">@r.StatusLabel</span></td>
+                                <td class="text-end">
+                                    <a class="btn btn-light btn-sm" asp-action="Details" asp-route-id="@r.Id">Voir <i class="bi bi-chevron-right"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

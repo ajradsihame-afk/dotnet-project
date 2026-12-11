@@ -1,0 +1,129 @@
+@model RoomsPageViewModel
+@{
+    ViewData["Title"] = "Nos chambres";
+}
+
+<div class="container">
+    <div class="page-header">
+        <span class="eyebrow"><i class="bi bi-door-open"></i> Chambres & tarifs</span>
+        <h1>Trouvez la chambre idéale</h1>
+        <p>Choisissez vos dates pour voir les chambres libres et le prix total.</p>
+    </div>
+
+    @* ---------- 1. Formulaire de recherche par dates ---------- *@
+    <form asp-action="Index" method="get" class="search-bar row g-3 align-items-end mx-0 mb-4">
+        <div class="col-md-3">
+            <label class="form-label">Arrivée</label>
+            <div class="input-icon">
+                <i class="bi bi-calendar-event"></i>
+                <input type="date" name="checkIn" value="@Model.CheckIn.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Départ</label>
+            <div class="input-icon">
+                <i class="bi bi-calendar-check"></i>
+                <input type="date" name="checkOut" value="@Model.CheckOut.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Personnes</label>
+            <div class="input-icon">
+                <i class="bi bi-people"></i>
+                <input type="number" name="guests" min="1" max="20" value="@Model.Guests" class="form-control" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100 btn-lg"><i class="bi bi-search me-2"></i>Voir les chambres libres</button>
+        </div>
+    </form>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    @* ---------- 2. Résultat de la recherche ---------- *@
+    @if (Model.FreeRooms != null)
+    {
+        <div class="d-flex flex-wrap align-items-center justify-content-between mt-5 mb-3">
+            <h4 class="mb-0">Chambres libres</h4>
+            <span class="chip"><i class="bi bi-calendar-range"></i>
+                @Model.CheckIn.ToString("dd/MM/yyyy") → @Model.CheckOut.ToString("dd/MM/yyyy") · @Model.Nights nuit(s) · @Model.Guests pers.
+            </span>
+        </div>
+
+        if (Model.FreeRooms.Count == 0)
+        {
+            <div class="app-card empty-state">
+                <div class="icon"><i class="bi bi-calendar-x"></i></div>
+                <h5>Aucune chambre libre pour ces dates</h5>
+                <p class="text-muted mb-0">Essayez d'autres dates ou un nombre de personnes différent.</p>
+            </div>
+        }
+        else
+        {
+            <div class="app-card overflow-hidden mb-5">
+                <div class="table-responsive">
+                    <table class="table app-table">
+                        <thead>
+                            <tr><th>Chambre</th><th>Type</th><th>Étage</th><th>Capacité</th><th>Prix / nuit</th><th>Total</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var room in Model.FreeRooms)
+                            {
+                                <tr>
+                                    <td><span class="fw-bold">N° @room.Number</span></td>
+                                    <td>@room.RoomType.Name</td>
+                                    <td>@room.Floor</td>
+                                    <td><span class="chip"><i class="bi bi-people"></i> @room.RoomType.Capacity</span></td>
+                                    <td>@room.RoomType.PricePerNight.ToString("N2") MAD</td>
+                                    <td><span class="fw-bold">@((Model.Nights * room.RoomType.PricePerNight).ToString("N2")) MAD</span></td>
+                                    <td class="text-end">
+                                        <a class="btn btn-primary btn-sm"
+                                           asp-controller="Reservations" asp-action="Create"
+                                           asp-route-roomId="@room.Id"
+                                           asp-route-checkIn="@Model.CheckIn.ToString("yyyy-MM-dd")"
+                                           asp-route-checkOut="@Model.CheckOut.ToString("yyyy-MM-dd")"
+                                           asp-route-guests="@Model.Guests">Réserver <i class="bi bi-arrow-right"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+
+    @* ---------- 3. Catalogue des types de chambres avec photos ---------- *@
+    <h4 class="mt-5 mb-3">Nos types de chambres</h4>
+    <div class="row g-4">
+        @foreach (var type in Model.RoomTypes)
+        {
+            // Photo principale, sinon la première photo
+            var image = type.Images.FirstOrDefault(i => i.IsMain) ?? type.Images.FirstOrDefault();
+
+            <div class="col-md-6 col-lg-4">
+                <div class="room-card">
+                    @if (image != null)
+                    {
+                        <img src="@Url.Content("~/" + image.ImagePath)" class="room-img" alt="@type.Name" />
+                    }
+                    else
+                    {
+                        <div class="room-img-placeholder"><i class="bi bi-image"></i></div>
+                    }
+                    <div class="room-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="mb-0">@type.Name</h5>
+                            <span class="chip"><i class="bi bi-people"></i> @type.Capacity pers.</span>
+                        </div>
+                        <p class="room-desc">@type.Description</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <div class="price">@type.PricePerNight.ToString("N0") MAD <small>/ nuit</small></div>
+                            <a href="#" class="btn btn-light btn-sm" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Choisir des dates</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

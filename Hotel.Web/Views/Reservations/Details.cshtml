@@ -1,0 +1,68 @@
+@using Hotel.Core.Enums
+@model Reservation
+@{
+    ViewData["Title"] = "Réservation " + Model.Reference;
+    var paid = Model.Payments.Sum(p => p.Amount);
+    // Le client peut annuler tant que le séjour n'a pas commencé
+    var canCancel = Model.Status == ReservationStatus.Pending || Model.Status == ReservationStatus.Confirmed;
+}
+
+<div class="container">
+    <div class="page-header">
+        <a asp-action="Index" class="small text-muted text-decoration-none"><i class="bi bi-arrow-left"></i> Mes réservations</a>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+            <h1 class="mb-0">Réservation <span class="ref fs-3">@Model.Reference</span></h1>
+            <span class="status status-@Model.Status.ToString().ToLower()">@FrLabels.Status(Model.Status)</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @* ---------- Informations ---------- *@
+        <div class="col-lg-7">
+            <div class="app-card app-card-body">
+                <h6 class="fw-bold mb-2">Détails du séjour</h6>
+                <div class="detail-list">
+                    <div class="row-item"><span class="k"><i class="bi bi-door-open me-2"></i>Chambre</span><span class="v">N° @Model.Room.Number · @Model.Room.RoomType.Name</span></div>
+                    <div class="row-item"><span class="k"><i class="bi bi-calendar-event me-2"></i>Arrivée</span><span class="v">@Model.CheckIn.ToString("dd/MM/yyyy")</span></div>
+                    <div class="row-item"><span class="k"><i class="bi bi-calendar-check me-2"></i>Départ</span><span class="v">@Model.CheckOut.ToString("dd/MM/yyyy")</span></div>
+                    <div class="row-item"><span class="k"><i class="bi bi-people me-2"></i>Personnes</span><span class="v">@Model.Guests</span></div>
+                </div>
+
+                <h6 class="fw-bold mt-4 mb-2">Paiement</h6>
+                <div class="detail-list">
+                    <div class="row-item"><span class="k">Total</span><span class="v">@Model.TotalAmount.ToString("N2") MAD</span></div>
+                    <div class="row-item"><span class="k">Déjà payé</span><span class="v text-success">@paid.ToString("N2") MAD</span></div>
+                </div>
+                <div class="total-box mt-2">
+                    <span class="fw-semibold">Reste à payer</span>
+                    <span class="amount">@((Model.TotalAmount - paid).ToString("N2")) MAD</span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-primary" asp-action="Voucher" asp-route-id="@Model.Id">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Télécharger le bon (PDF)
+                    </a>
+                    @if (canCancel)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle me-1"></i> Annuler la réservation</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* ---------- QR Code ---------- *@
+        <div class="col-lg-5">
+            <div class="app-card app-card-body text-center h-100">
+                <h6 class="fw-bold mb-3">Votre QR Code</h6>
+                <div class="qr-box mb-3">
+                    @* L'image du QR Code est générée par l'action QrCode du contrôleur *@
+                    <img src="@Url.Action("QrCode", new { id = Model.Id })" alt="QR Code" style="width:220px" />
+                </div>
+                <p class="text-muted small mb-0"><i class="bi bi-phone me-1"></i>Présentez ce QR Code à la réception lors de votre arrivée.</p>
+            </div>
+        </div>
+    </div>
+</div>

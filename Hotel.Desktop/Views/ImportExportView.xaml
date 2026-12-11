@@ -1,0 +1,32 @@
+<UserControl x:Class="Hotel.Desktop.Views.ImportExportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="12">
+        <TextBlock Text="Import / Export" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+        <!-- Export : on choisit la liste, puis Excel ou CSV -->
+        <GroupBox Header="Exporter" Padding="10" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Liste :" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="ListBox" Width="160" Margin="0,0,12,0" SelectedIndex="0">
+                    <ComboBoxItem Content="Clients"/>
+                    <ComboBoxItem Content="Réservations"/>
+                    <ComboBoxItem Content="Paiements"/>
+                </ComboBox>
+                <Button Content="Exporter en Excel" Padding="12,3" Margin="0,0,6,0" Click="OnExportExcel"/>
+                <Button Content="Exporter en CSV" Padding="12,3" Click="OnExportCsv"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Import des clients -->
+        <GroupBox Header="Importer des clients (Excel .xlsx ou CSV)" Padding="10">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" Foreground="Gray" Margin="0,0,0,8"
+                           Text="Colonnes attendues (ligne 1 = en-têtes) : Prénom ; Nom ; Téléphone ; Adresse ; Ville ; Pays ; Pièce d'identité. Astuce : exportez d'abord la liste des clients pour avoir le bon modèle."/>
+                <Button Content="Choisir un fichier et importer…" Padding="12,3" HorizontalAlignment="Left" Click="OnImport"/>
+                <TextBlock Text="Rapport d'import :" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                <TextBox x:Name="ReportBox" Height="220" IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+            </StackPanel>
+        </GroupBox>
+    </StackPanel>
+</UserControl>
