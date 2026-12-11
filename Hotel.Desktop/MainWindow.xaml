@@ -1,12 +1,15 @@
-﻿<Window x:Class="Hotel.Desktop.MainWindow"
+<Window x:Class="Hotel.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Hotel.Desktop"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        xmlns:views="clr-namespace:Hotel.Desktop.Views"
+        Title="Hôtel Atlas – Back-office" Height="700" Width="1150" WindowStartupLocation="CenterScreen">
+    <TabControl Margin="6">
+        <!-- Sihame : <TabItem Header="Utilisateurs"> … </TabItem> et <TabItem Header="Clients"> … </TabItem> -->
+        <TabItem Header="Types de chambres"><views:RoomTypesView/></TabItem>
+        <TabItem Header="Chambres"><views:RoomsView/></TabItem>
+        <TabItem Header="Disponibilité"><views:AvailabilityView/></TabItem>
+        <TabItem Header="Réservations"><views:ReservationsView/></TabItem>
+        <TabItem Header="Paiements"><views:PaymentsView/></TabItem>
+        <!-- Mouhsine : onglets Tableau de bord, Alertes, Import / Export -->
+    </TabControl>
 </Window>
