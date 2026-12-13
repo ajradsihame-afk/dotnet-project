@@ -1,0 +1,68 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+
+<div class="container auth-wrap">
+    <div class="auth-card wide app-card">
+        <div class="app-card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+                <h2 class="h3 mb-1">Créer votre compte</h2>
+                <p class="text-muted mb-0">Gratuit, et prêt en moins d'une minute.</p>
+            </div>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" placeholder="Votre prénom" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" placeholder="Votre nom" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="input-icon">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email" class="form-control" placeholder="vous@exemple.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="input-icon">
+                            <i class="bi bi-lock"></i>
+                            <input asp-for="Password" class="form-control" placeholder="6 caractères min." />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6 mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <div class="input-icon">
+                            <i class="bi bi-shield-check"></i>
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Répétez-le" />
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Créer mon compte</button>
+            </form>
+
+            <p class="text-center text-muted mt-4 mb-0">
+                Vous avez déjà un compte ? <a asp-action="Login" class="fw-semibold">Se connecter</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,8 +1,101 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Accueil";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@* ---------- 1. Hero ---------- *@
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="eyebrow"><i class="bi bi-stars"></i> Réservation 100 % en ligne</span>
+                <h1 class="mb-4">Votre séjour à l'Hôtel Atlas, <span class="text-gradient">réservé en 2 minutes.</span></h1>
+                <p class="lead mb-4">Choisissez vos dates, trouvez une chambre libre et recevez immédiatement votre bon de réservation avec QR Code.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" asp-controller="Rooms" asp-action="Index">
+                        Voir les chambres <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Register">Créer un compte gratuit</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-light btn-lg" asp-controller="Reservations" asp-action="Index">Mes réservations</a>
+                    }
+                </div>
+                <div class="stats">
+                    <div><div class="num">24/7</div><div class="lbl">Réservation en ligne</div></div>
+                    <div><div class="num">0 MAD</div><div class="lbl">Frais de réservation</div></div>
+                    <div><div class="num">QR</div><div class="lbl">Bon envoyé par e-mail</div></div>
+                </div>
+            </div>
+
+            @* Petite carte "aperçu" décorative à droite *@
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <strong>Votre réservation</strong>
+                        <span class="status status-confirmed">Confirmée</span>
+                    </div>
+                    <div class="mini-row"><span class="text-muted"><i class="bi bi-door-open me-2"></i>Chambre</span><strong>Suite Deluxe</strong></div>
+                    <div class="mini-row"><span class="text-muted"><i class="bi bi-calendar-event me-2"></i>Arrivée</span><strong>Ven. 18 déc.</strong></div>
+                    <div class="mini-row"><span class="text-muted"><i class="bi bi-calendar-check me-2"></i>Départ</span><strong>Dim. 20 déc.</strong></div>
+                    <div class="mini-row"><span class="text-muted"><i class="bi bi-people me-2"></i>Personnes</span><strong>2</strong></div>
+                    <div class="total-box mt-3">
+                        <span class="fw-semibold">Total</span>
+                        <span class="amount">1 800 MAD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ---------- 2. Fonctionnalités ---------- *@
+<section class="container py-5 mt-3">
+    <div class="text-center mb-5">
+        <span class="eyebrow">Comment ça marche</span>
+        <h2>Tout ce qu'il faut pour un séjour sans stress</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="feature">
+                <div class="feature-icon"><i class="bi bi-calendar2-range"></i></div>
+                <h5>Disponibilité en direct</h5>
+                <p>Indiquez vos dates et voyez tout de suite les chambres libres.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature">
+                <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+                <h5>Réservation rapide</h5>
+                <p>Un clic pour confirmer : le prix total est calculé automatiquement.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature">
+                <div class="feature-icon"><i class="bi bi-qr-code"></i></div>
+                <h5>Bon avec QR Code</h5>
+                <p>Téléchargez votre bon en PDF et présentez le QR Code à la réception.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="feature">
+                <div class="feature-icon"><i class="bi bi-envelope-check"></i></div>
+                <h5>Confirmation par e-mail</h5>
+                <p>Recevez un e-mail à chaque réservation ou annulation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ---------- 3. Appel à l'action ---------- *@
+<section class="container">
+    <div class="cta d-md-flex align-items-center justify-content-between">
+        <div class="mb-3 mb-md-0">
+            <h3 class="mb-1">Prêt à réserver votre prochain séjour ?</h3>
+            <p class="mb-0 opacity-75">Découvrez nos chambres et leurs tarifs.</p>
+        </div>
+        <a class="btn btn-light btn-lg" asp-controller="Rooms" asp-action="Index">Réserver maintenant</a>
+    </div>
+</section>

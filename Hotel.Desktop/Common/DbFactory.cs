@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json;
 using Hotel.Data;
+using Hotel.Data.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hotel.Desktop.Common;
@@ -19,6 +20,17 @@ public static class DbFactory
     {
         var cs = ConnectionString.Value;
         return new HotelDbContext(new DbContextOptionsBuilder<HotelDbContext>().UseMySql(cs, ServerVersion.AutoDetect(cs)).Options);
+    }
+
+    /// <summary>Paramètres e-mail (section "Email" de appsettings.json) - partie Mohssine.</summary>
+    public static EmailSettings EmailSettings { get; } = ReadEmailSettings();
+
+    private static EmailSettings ReadEmailSettings()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        if (!doc.RootElement.TryGetProperty("Email", out var section)) return new EmailSettings { Enabled = false };
+        return section.Deserialize<EmailSettings>() ?? new EmailSettings { Enabled = false };
     }
 
     /// <summary>Dossier wwwroot de Hotel.Web (recherché en remontant depuis l'exécutable), sinon un dossier local.</summary>

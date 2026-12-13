@@ -25,7 +25,7 @@ public class ReservationService
     private readonly HotelDbContext _db;
     public ReservationService(HotelDbContext db) => _db = db;
 
-    private static ReservationRow ToRow(Reservation r) => new()
+    internal static ReservationRow ToRow(Reservation r) => new()
     {
         Id = r.Id, Reference = r.Reference, ClientId = r.ClientId,
         ClientName = $"{r.Client.FirstName} {r.Client.LastName}",
@@ -34,7 +34,7 @@ public class ReservationService
         Guests = r.Guests, Total = r.TotalAmount, Paid = r.Payments.Sum(p => p.Amount), Status = r.Status
     };
 
-    private IQueryable<Reservation> Full() => _db.Reservations.AsNoTracking()
+    internal IQueryable<Reservation> Full() => _db.Reservations.AsNoTracking()
         .Include(r => r.Client).Include(r => r.Room).ThenInclude(r => r.RoomType).Include(r => r.Payments);
 
     // ---------------- Liste : recherche, filtre, tri, pagination ----------------
@@ -82,6 +82,23 @@ public class ReservationService
     public Task<List<Client>> GetClientsAsync() =>
         _db.Clients.AsNoTracking().OrderBy(c => c.LastName).ThenBy(c => c.FirstName).ToListAsync();
 
+    // ---------------- Partie Mohssine : front-office et bon de réservation ----------------
+
+    /// <summary>Réservations d'un client (page « Mes réservations » du site web).</summary>
+    public async Task<List<ReservationRow>> GetByClientAsync(int clientId)
+    {
+        var list = await Full().Where(r => r.ClientId == clientId)
+            .OrderByDescending(r => r.CheckIn).ToListAsync();
+        return list.Select(ToRow).ToList();
+    }
+
+    /// <summary>Une réservation avec tout ce qu'il faut pour le bon PDF et l'e-mail (client, e-mail, chambre, paiements).</summary>
+    public Task<Reservation?> GetDetailsAsync(int id) => _db.Reservations.AsNoTracking()
+        .Include(r => r.Client).ThenInclude(c => c.User)
+        .Include(r => r.Room).ThenInclude(r => r.RoomType)
+        .Include(r => r.Payments)
+        .FirstOrDefaultAsync(r => r.Id == id);
+
     // ---------------- Création / modification ----------------
 
     private static void ValidateDates(DateTime checkIn, DateTime checkOut)
@@ -90,7 +107,8 @@ public class ReservationService
         if ((checkOut.Date - checkIn.Date).Days > 90) throw new InvalidOperationException("Séjour limité à 90 nuits.");
     }
 
-    public async Task<Reservation> CreateAsync(int clientId, int roomId, DateTime checkIn, DateTime checkOut, int guests)
+    public async Task<Reservation> CreateAsync(int clientId, int roomId, DateTime checkIn, DateTime checkOut, int guests,
+                                              ReservationStatus status = ReservationStatus.Confirmed)
     {
         ValidateDates(checkIn, checkOut);
         checkIn = checkIn.Date; checkOut = checkOut.Date;
@@ -109,12 +127,12 @@ public class ReservationService
             Reference = await NewReferenceAsync(), ClientId = clientId, RoomId = roomId,
             CheckIn = checkIn, CheckOut = checkOut, Guests = guests,
             TotalAmount = (checkOut - checkIn).Days * room.RoomType.PricePerNight,
-            Status = ReservationStatus.Confirmed
+            Status = status   // Confirmed depuis le back-office, Pending depuis le site web
         };
         _db.Reservations.Add(r);
         await _db.SaveChangesAsync();
         await tx.CommitAsync();
-        Log.Information("Réservation {Ref} créée (back-office) : chambre {Room}, {In:d} → {Out:d}", r.Reference, room.Number, checkIn, checkOut);
+        Log.Information("Réservation {Ref} créée ({Status}) : chambre {Room}, {In:d} → {Out:d}", r.Reference, status, room.Number, checkIn, checkOut);
         return r;
     }
 

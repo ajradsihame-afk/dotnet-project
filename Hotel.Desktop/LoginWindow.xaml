@@ -1,0 +1,18 @@
+<Window x:Class="Hotel.Desktop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hôtel Atlas – Connexion" Width="380" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Loaded="OnLoaded">
+    <StackPanel Margin="24">
+        <TextBlock Text="Back-office – Connexion" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+        <TextBlock Text="E-mail" FontWeight="SemiBold"/>
+        <TextBox x:Name="EmailBox" Padding="4" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Mot de passe" FontWeight="SemiBold"/>
+        <PasswordBox x:Name="PasswordBox" Padding="4" Margin="0,2,0,16"/>
+
+        <Button x:Name="LoginBtn" Content="Se connecter" IsDefault="True" Padding="10,5" Click="OnLogin"/>
+        <TextBlock Text="Réservé aux administrateurs et employés." Foreground="Gray" Margin="0,10,0,0"/>
+    </StackPanel>
+</Window>

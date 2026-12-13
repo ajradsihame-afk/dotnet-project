@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -6,6 +7,7 @@ using Hotel.Core.Enums;
 using Hotel.Data.Models;
 using Hotel.Data.Services;
 using Hotel.Desktop.Common;
+using Microsoft.Win32;
 
 namespace Hotel.Desktop.Views;
 
@@ -160,5 +162,47 @@ public partial class ReservationsView : UserControl
     {
         if (Selected() is not ReservationRow r) return;
         if (await PaymentsView.AddPaymentDialogAsync(r.Id)) await LoadAsync(Pager.Page);
+    }
+
+    // ---------- Partie Mohssine : bon de réservation (PDF + QR Code) ----------
+
+    /// <summary>Crée le PDF du bon, demande où l'enregistrer, puis l'ouvre.</summary>
+    private async void OnVoucher(object s, RoutedEventArgs e)
+    {
+        if (Selected() is not ReservationRow row) return;
+        try
+        {
+            await using var db = DbFactory.Create();
+            var r = await new ReservationService(db).GetDetailsAsync(row.Id);
+            if (r == null) return;
+
+            var dialog = new SaveFileDialog { FileName = $"Bon-{r.Reference}.pdf", Filter = "PDF (*.pdf)|*.pdf" };
+            if (dialog.ShowDialog() != true) return;
+
+            File.WriteAllBytes(dialog.FileName, VoucherService.CreatePdf(r));
+            // Ouvre le PDF avec le lecteur par défaut de Windows
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true });
+        }
+        catch (Exception ex) { UI.Error("Création du bon PDF", ex); }
+    }
+
+    /// <summary>Envoie le bon PDF au client par e-mail (de façon asynchrone : la fenêtre ne se bloque pas).</summary>
+    private async void OnSendVoucher(object s, RoutedEventArgs e)
+    {
+        if (Selected() is not ReservationRow row) return;
+        try
+        {
+            await using var db = DbFactory.Create();
+            var r = await new ReservationService(db).GetDetailsAsync(row.Id);
+            if (r == null) return;
+            if (r.Client.User == null) { UI.Info("Ce client n'a pas de compte, donc pas d'adresse e-mail."); return; }
+
+            var pdf = VoucherService.CreatePdf(r);
+            var email = new EmailService(DbFactory.EmailSettings);
+            await email.SendAsync(r.Client.User.Email, $"Votre réservation {r.Reference}",
+                EmailTemplates.Confirmation(r), pdf, $"Bon-{r.Reference}.pdf");
+            UI.Info($"Le bon a été envoyé à {r.Client.User.Email} (voir les logs en cas de problème).");
+        }
+        catch (Exception ex) { UI.Error("Envoi de l'e-mail", ex); }
     }
 }

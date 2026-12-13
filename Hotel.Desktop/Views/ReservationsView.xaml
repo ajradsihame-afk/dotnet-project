@@ -23,7 +23,10 @@
             <Button Content="Enregistrer le départ" Padding="12,3" Margin="0,0,6,0" Click="OnCheckOut"/>
             <Button Content="Annuler la réservation" Padding="12,3" Margin="0,0,14,0" Click="OnCancel"/>
             <Button Content="Encaisser…" Padding="12,3" Margin="0,0,6,0" Click="OnPay"/>
-            <Button Content="Supprimer" Padding="12,3" Click="OnDelete"/>
+            <Button Content="Supprimer" Padding="12,3" Margin="0,0,14,0" Click="OnDelete"/>
+            <!-- Partie Mohssine : bon de réservation -->
+            <Button Content="Bon PDF" Padding="12,3" Margin="0,0,6,0" Click="OnVoucher"/>
+            <Button Content="Envoyer le bon par e-mail" Padding="12,3" Click="OnSendVoucher"/>
         </WrapPanel>
         <common:Pager x:Name="Pager" DockPanel.Dock="Bottom"/>
         <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False"

@@ -1,0 +1,39 @@
+@model BookingViewModel
+@{
+    ViewData["Title"] = "Confirmer la réservation";
+}
+
+<div class="container auth-wrap">
+    <div class="auth-card wide app-card">
+        <div class="app-card-body p-4 p-md-5">
+            <a asp-controller="Rooms" asp-action="Index" class="small text-muted text-decoration-none"><i class="bi bi-arrow-left"></i> Retour aux chambres</a>
+            <h2 class="h3 mt-3 mb-1">Confirmer la réservation</h2>
+            <p class="text-muted mb-4">Vérifiez les informations avant de confirmer.</p>
+
+            <div class="detail-list mb-4">
+                <div class="row-item"><span class="k"><i class="bi bi-door-open me-2"></i>Chambre</span><span class="v">N° @Model.RoomNumber · @Model.RoomTypeName</span></div>
+                <div class="row-item"><span class="k"><i class="bi bi-calendar-event me-2"></i>Arrivée</span><span class="v">@Model.CheckIn.ToString("dd/MM/yyyy")</span></div>
+                <div class="row-item"><span class="k"><i class="bi bi-calendar-check me-2"></i>Départ</span><span class="v">@Model.CheckOut.ToString("dd/MM/yyyy")</span></div>
+                <div class="row-item"><span class="k"><i class="bi bi-people me-2"></i>Personnes</span><span class="v">@Model.Guests</span></div>
+                <div class="row-item"><span class="k"><i class="bi bi-moon-stars me-2"></i>Prix</span><span class="v">@Model.Nights nuit(s) × @Model.PricePerNight.ToString("N2") MAD</span></div>
+            </div>
+
+            <div class="total-box mb-4">
+                <span class="fw-semibold">Total à payer</span>
+                <span class="amount">@Model.Total.ToString("N2") MAD</span>
+            </div>
+
+            <form asp-action="Create" method="post">
+                @* Champs cachés : renvoyés au contrôleur quand on clique sur Confirmer *@
+                <input type="hidden" name="RoomId" value="@Model.RoomId" />
+                <input type="hidden" name="CheckIn" value="@Model.CheckIn.ToString("yyyy-MM-dd")" />
+                <input type="hidden" name="CheckOut" value="@Model.CheckOut.ToString("yyyy-MM-dd")" />
+                <input type="hidden" name="Guests" value="@Model.Guests" />
+                <button type="submit" class="btn btn-primary btn-lg w-100"><i class="bi bi-check2-circle me-2"></i>Confirmer ma réservation</button>
+            </form>
+            <p class="text-muted small text-center mt-3 mb-0">
+                <i class="bi bi-info-circle me-1"></i>Le paiement se fait à l'hôtel. Vous recevrez un e-mail avec votre bon de réservation.
+            </p>
+        </div>
+    </div>
+</div>
